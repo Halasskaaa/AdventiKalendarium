@@ -54,6 +54,18 @@ namespace AdventiKalendarium
 			Random r = new Random();
 			napok = napok.OrderBy(i => r.Next()).ToList();
 
+			Brush[] szinek = new Brush[]
+			{
+				Brushes.LightCoral, Brushes.LightBlue, Brushes.LightGreen,
+				Brushes.LightPink, Brushes.LightSalmon, Brushes.LightSeaGreen,
+				Brushes.LightSkyBlue, Brushes.LightSteelBlue, Brushes.LightYellow,
+				Brushes.PaleGreen, Brushes.Plum, Brushes.PeachPuff,
+				Brushes.Khaki, Brushes.MistyRose, Brushes.PowderBlue,
+				Brushes.Thistle, Brushes.Honeydew, Brushes.AliceBlue,
+				Brushes.Lavender, Brushes.Wheat, Brushes.Moccasin,
+				Brushes.PaleTurquoise, Brushes.Bisque, Brushes.PaleVioletRed
+			};
+
 			int index = 0;
 
 			for (int i = 0; i < sorokSzama; i++)
@@ -63,7 +75,7 @@ namespace AdventiKalendarium
 					Button btn = new Button();
 					btn.Content = napok[index];
 					btn.Margin = new Thickness(5);
-					btn.Background = Brushes.LightGoldenrodYellow;
+					btn.Background = szinek[index % szinek.Length];
 					btn.Click += Button_Click;
 
 					Grid.SetRow(btn, i);
